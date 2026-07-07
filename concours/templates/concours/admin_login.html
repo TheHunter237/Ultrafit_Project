@@ -1,0 +1,33 @@
+{% extends 'concours/base.html' %}
+{% block title %}Espace Admin — ULTRAFIT CAMEROUN{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h3 class="text-center fw-bold mb-1"><i class="fa-solid fa-lock"></i> Espace Admin</h3>
+                    <p class="text-center text-muted mb-4">Accès réservé à l'administrateur</p>
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">Nom d'utilisateur</label>
+                            {{ form.username }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mot de passe</label>
+                            {{ form.password }}
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-dark fw-bold">
+                                <i class="fa-solid fa-right-to-bracket"></i> Se connecter
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

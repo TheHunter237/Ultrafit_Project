@@ -1,0 +1,116 @@
+{% extends 'concours/base.html' %}
+{% block title %}Inscription — ULTRAFIT CAMEROUN{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <h1 class="fw-bold text-center mb-1">Formulaire d'inscription</h1>
+            <p class="text-center text-muted mb-4">Championnat régional de Power Lifting — Elite Continentale</p>
+
+            <form method="post" enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                {% endif %}
+
+                <div class="form-section mb-4">
+                    <h4 class="section-title">1. Informations personnelles</h4>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Nom</label>
+                            {{ form.nom }}
+                            {{ form.nom.errors }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Prénom</label>
+                            {{ form.prenom }}
+                            {{ form.prenom.errors }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Date de naissance</label>
+                            {{ form.date_naissance }}
+                            {{ form.date_naissance.errors }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Lieu de naissance</label>
+                            {{ form.lieu_naissance }}
+                            {{ form.lieu_naissance.errors }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Numéro de téléphone</label>
+                            {{ form.telephone }}
+                            {{ form.telephone.errors }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Catégorie de poids</label>
+                            {{ form.categorie_poids }}
+                            {{ form.categorie_poids.errors }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section mb-4">
+                    <h4 class="section-title">2. Région &amp; lieu de résidence</h4>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Région</label>
+                            {{ form.region }}
+                            {{ form.region.errors }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Ville / Lieu de résidence</label>
+                            {{ form.ville }}
+                            {{ form.ville.errors }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Club / Salle d'entraînement</label>
+                            {{ form.club }}
+                            {{ form.club.errors }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section mb-4">
+                    <h4 class="section-title">3. Dossier médical</h4>
+                    <label class="form-label">Dossier médical (PDF, moins de 5 Mo)</label>
+                    {{ form.dossier_medical }}
+                    {{ form.dossier_medical.errors }}
+                </div>
+
+                <div class="form-section mb-4">
+                    <h4 class="section-title">4. Consentement et validation</h4>
+                    <div class="form-check mb-2">
+                        {{ form.accepte_reglement }}
+                        <label class="form-check-label" for="{{ form.accepte_reglement.id_for_label }}">
+                            Je déclare avoir lu et accepté le règlement du Championnat Régional Elite Continentale et m'engage à le respecter.
+                        </label>
+                        {{ form.accepte_reglement.errors }}
+                    </div>
+                    <div class="form-check mb-2">
+                        {{ form.certifie_apte }}
+                        <label class="form-check-label" for="{{ form.certifie_apte.id_for_label }}">
+                            Je certifie être apte médicalement à participer à une compétition de power lifting.
+                        </label>
+                        {{ form.certifie_apte.errors }}
+                    </div>
+                    <div class="form-check mb-2">
+                        {{ form.accepte_donnees }}
+                        <label class="form-check-label" for="{{ form.accepte_donnees.id_for_label }}">
+                            J'accepte que mes données personnelles soient utilisées dans le cadre de cette compétition.
+                        </label>
+                        {{ form.accepte_donnees.errors }}
+                    </div>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-warning btn-lg text-dark fw-bold">
+                        <i class="fa-solid fa-paper-plane"></i> Valider mon inscription
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

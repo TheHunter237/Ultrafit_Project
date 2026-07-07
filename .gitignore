@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+db.sqlite3
+/media/dossiers_medicaux/**
+!/media/dossiers_medicaux/.gitkeep
+/staticfiles/
+.venv/
+venv/
+*.env

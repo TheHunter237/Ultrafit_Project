@@ -1,0 +1,107 @@
+"""
+Configuration Django pour le projet ULTRAFIT CAMEROUN
+Site d'inscription au Championnat régional de Power Lifting "Elite Continentale"
+"""
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# ATTENTION : à changer avant toute mise en production réelle.
+SECRET_KEY = 'django-insecure-CHANGEZ-CETTE-CLE-AVANT-LA-PRODUCTION-ultrafit-2026'
+
+# Mettre à False en production, et renseigner ALLOWED_HOSTS.
+DEBUG = True
+
+ALLOWED_HOSTS = ['*']
+
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+
+    'concours',
+]
+
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+]
+
+ROOT_URLCONF = 'ultrafit_project.urls'
+
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [BASE_DIR / 'templates'],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.debug',
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+            ],
+        },
+    },
+]
+
+WSGI_APPLICATION = 'ultrafit_project.wsgi.application'
+ASGI_APPLICATION = 'ultrafit_project.asgi.application'
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
+
+AUTH_PASSWORD_VALIDATORS = [
+    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
+]
+
+LANGUAGE_CODE = 'fr-fr'
+TIME_ZONE = 'Africa/Douala'
+USE_I18N = True
+USE_TZ = True
+
+STATIC_URL = 'static/'
+STATICFILES_DIRS = [BASE_DIR / 'concours' / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Fichiers uploadés (dossiers médicaux PDF, logo, etc.)
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# --- Espace admin (un seul administrateur) --------------------------------
+# La connexion à l'espace admin se fait via une page de login personnalisée
+# (voir concours/views.py) et utilise le système d'authentification Django.
+# Créez le compte unique avec : python manage.py createsuperuser
+LOGIN_URL = 'concours:admin_login'
+LOGIN_REDIRECT_URL = 'concours:admin_dashboard'
+LOGOUT_REDIRECT_URL = 'concours:home'
+
+# Taille maximale du dossier médical (en octets) : 5 Mo
+MAX_UPLOAD_SIZE_MEDICAL = 5 * 1024 * 1024
+
+from django.contrib.messages import constants as message_constants
+
+MESSAGE_TAGS = {
+    message_constants.DEBUG: 'secondary',
+    message_constants.INFO: 'info',
+    message_constants.SUCCESS: 'success',
+    message_constants.WARNING: 'warning',
+    message_constants.ERROR: 'danger',
+}

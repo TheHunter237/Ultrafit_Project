@@ -1,0 +1,14 @@
+{% extends 'concours/base.html' %}
+{% block title %}Inscription confirmée — ULTRAFIT CAMEROUN{% endblock %}
+
+{% block content %}
+<section class="container py-5 text-center">
+    <i class="fa-solid fa-circle-check fa-4x text-success mb-3"></i>
+    <h1 class="fw-bold">Inscription enregistrée !</h1>
+    <p class="lead">Votre dossier a bien été reçu par ULTRAFIT CAMEROUN.</p>
+    <p class="text-muted">Pour toute question, contactez DJARSIA MOUSSA au 658 276 237 / 650 489 355.</p>
+    <a href="{% url 'concours:home' %}" class="btn btn-warning text-dark fw-bold mt-3">
+        <i class="fa-solid fa-house"></i> Retour à l'accueil
+    </a>
+</section>
+{% endblock %}

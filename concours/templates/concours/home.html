@@ -1,0 +1,49 @@
+{% extends 'concours/base.html' %}
+{% block title %}ULTRAFIT CAMEROUN — Championnat régional de Power Lifting{% endblock %}
+
+{% block content %}
+<section class="hero text-center text-white">
+    <div class="container py-5">
+        <div class="logo-circle mx-auto mb-3">EC</div>
+        <h1 class="display-5 fw-bold mb-1">ULTRAFIT CAMEROUN</h1>
+        <p class="lead fst-italic mb-3">Dépasse tes limites</p>
+        <h2 class="h4 fw-semibold text-warning mb-4">Championnat régional de Power Lifting — Elite Continentale</h2>
+
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+            <a href="{% url 'concours:inscription' %}" class="btn btn-warning btn-lg text-dark fw-bold px-4">
+                <i class="fa-solid fa-pen-to-square"></i> Inscription
+            </a>
+            <a href="{% url 'concours:admin_login' %}" class="btn btn-outline-light btn-lg px-4">
+                <i class="fa-solid fa-lock"></i> Espace Admin
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <h3 class="text-center fw-bold mb-4">Statistiques en direct</h3>
+    <div class="row g-4 text-center">
+        <div class="col-12 col-md-4">
+            <div class="stat-card p-4 h-100">
+                <i class="fa-solid fa-users fa-2x text-warning mb-2"></i>
+                <h2 class="fw-bold">{{ total_inscrits }}</h2>
+                <p class="mb-0">Inscrits</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="stat-card p-4 h-100">
+                <i class="fa-solid fa-weight-hanging fa-2x text-warning mb-2"></i>
+                <h2 class="fw-bold">{{ nb_categories }}</h2>
+                <p class="mb-0">Catégories représentées</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="stat-card p-4 h-100">
+                <i class="fa-solid fa-map-location-dot fa-2x text-warning mb-2"></i>
+                <h2 class="fw-bold">{{ nb_regions }}</h2>
+                <p class="mb-0">Régions représentées</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
